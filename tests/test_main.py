@@ -35,11 +35,12 @@ async def test_spot_price_24h_day(session):
 
 
 @pytest.mark.asyncio
-async def test_spot_price_96q_day(session, mock_server):
+@pytest.mark.parametrize("encoding", ["iso8859-1", "utf-8"])
+async def test_spot_price_96q_day(session, mock_server, encoding):
     mock_server.get(
         "https://www.omie.es/sites/default/files/dados/AGNO_2025/MES_10/TXT/INT_PBC_EV_H_1_01_10_2025_01_10_2025.TXT",
         status=200,
-        body=read_file("INT_PBC_EV_H_1_01_10_2025_01_10_2025.TXT").encode("iso8859-1"),
+        body=read_file("INT_PBC_EV_H_1_01_10_2025_01_10_2025.TXT").encode(encoding),
     )
 
     result = await spot_price(session, dt.date(2025, 10, 1))
