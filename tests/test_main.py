@@ -1,5 +1,4 @@
 import datetime as dt
-import json
 
 import pytest
 from aiohttp import ClientResponseError
@@ -7,7 +6,7 @@ from deepdiff.diff import DeepDiff
 
 from pyomie.main import spot_price
 
-from .fixture import read_file
+from .fixture import read_bytes, read_json
 
 
 @pytest.mark.asyncio
@@ -35,19 +34,20 @@ async def test_spot_price_24h_day(session):
 
 
 @pytest.mark.asyncio
-async def test_spot_price_96q_day(session, mock_server):
-    mock_server.get(
-        "https://www.omie.es/sites/default/files/dados/AGNO_2025/MES_10/TXT/INT_PBC_EV_H_1_01_10_2025_01_10_2025.TXT",
-        status=200,
-        body=read_file("INT_PBC_EV_H_1_01_10_2025_01_10_2025.TXT").encode("iso8859-1"),
+@pytest.mark.parametrize("date_str", ["2025-10-01", "2026-12-12", "2026-12-13"])
+async def test_spot_price_96q_day(session, mock_server, date_str):
+    date = dt.date.fromisoformat(date_str)
+    file = dt.date.strftime(date, "INT_PBC_EV_H_1_%d_%m_%Y_%d_%m_%Y")
+    url = dt.date.strftime(
+        date,
+        f"https://www.omie.es/sites/default/files/dados/AGNO_%Y/MES_%m/TXT/{file}.TXT",
     )
 
-    result = await spot_price(session, dt.date(2025, 10, 1))
+    mock_server.get(url, status=200, body=read_bytes(f"{file}.TXT"))
+    result = await spot_price(session, date)
     assert result is not None
 
-    fixture_contents = json.loads(
-        read_file("INT_PBC_EV_H_1_01_10_2025_01_10_2025.json")
-    )
+    fixture_contents = read_json(f"{file}.json")
 
     diff = DeepDiff(
         t1=fixture_contents, t2=result.contents._asdict(), ignore_order=True
