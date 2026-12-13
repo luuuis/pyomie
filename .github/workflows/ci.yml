@@ -121,6 +121,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # checkout persists its token as an auth header that overrides the token
+          # PSR puts in the remote URL, so pushes must use GH_PAT (a ruleset bypass
+          # actor) from here. Fork PRs get no secrets, so fall back to github.token.
+          token: ${{ secrets.GH_PAT || github.token }}
 
       # PSR needs a named branch; PR checkouts are detached HEAD (both fork and non-fork)
       - name: Attach HEAD to branch
