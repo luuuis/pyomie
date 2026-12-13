@@ -71,7 +71,12 @@ async def _fetch_and_make_results(
     ) as resp:
         resp.raise_for_status()
 
-        response_text = await resp.text(encoding="iso-8859-1")
+        # Historical OMIE files use Latin-1, while newer files use UTF-8.
+        raw = await resp.read()
+        try:
+            response_text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            response_text = raw.decode("iso-8859-1")
         lines = response_text.splitlines()
         header = lines[0]
         csv_data = lines[2:]

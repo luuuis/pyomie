@@ -6,7 +6,6 @@ authors = ["Luis Miranda <soft.road8065@fastmail.com>"]
 license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/luuuis/pyomie"
-documentation = "https://pyomie.readthedocs.io"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -51,20 +50,10 @@ typer = {extras = ["all"], version = ">=0.13"}
 rich = ">=13"
 click = ">=8.0"
 
-[tool.poetry.group.docs]
-optional = true
-
-[tool.poetry.group.docs.dependencies]
-myst-parser = ">=0.16"
-sphinx = ">=4.0"
-furo = ">=2023.5.20"
-sphinx-autobuild = ">=2021.3.14"
-
 [tool.semantic_release]
 version_toml = ["pyproject.toml:tool.poetry.version"]
 version_variables = [
     "src/pyomie/__init__.py:__version__",
-    "docs/conf.py:release",
 ]
 build_command = "pip install poetry && poetry build"
 
@@ -132,7 +121,6 @@ select = [
 ]
 "setup.py" = ["D100"]
 "conftest.py" = ["D100"]
-"docs/conf.py" = ["D100"]
 
 [tool.ruff.isort]
 known-first-party = ["pyomie", "tests"]
@@ -148,17 +136,12 @@ show_error_codes = true
 warn_unreachable = true
 warn_unused_ignores = true
 exclude = [
-    'docs/.*',
     'setup.py',
 ]
 
 [[tool.mypy.overrides]]
 module = "tests.*"
 allow_untyped_defs = true
-
-[[tool.mypy.overrides]]
-module = "docs.*"
-ignore_errors = true
 
 
 [build-system]
