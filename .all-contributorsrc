@@ -29,6 +29,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "mikeyerke",
+      "name": "Mike Yerke",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261523526?v=4",
+      "profile": "https://www.mikeyerke.com/?utm_source=github&utm_medium=profile",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,

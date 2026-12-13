@@ -1,6 +1,31 @@
 # CHANGELOG
 
 
+## v1.2.2 (2026-12-13)
+
+### Bug Fixes
+
+- Decode UTF-8 OMIE files while retaining Latin-1 support
+  ([#42](https://github.com/luuuis/pyomie/pull/42),
+  [`3fd45e3`](https://github.com/luuuis/pyomie/commit/3fd45e3c74f121539b4456e10c6aa9cf506b1214))
+
+### Build System
+
+- Check out with GH_PAT in release job so pushes bypass rulesets
+  ([#44](https://github.com/luuuis/pyomie/pull/44),
+  [`64142b0`](https://github.com/luuuis/pyomie/commit/64142b067b3188a833dad491d73a48e30055375f))
+
+### Documentation
+
+- Add tabascoz as a contributor for code ([#39](https://github.com/luuuis/pyomie/pull/39),
+  [`591fad7`](https://github.com/luuuis/pyomie/commit/591fad78ebbd5455ffdad282969de73e694e2004))
+
+Co-authored-by: allcontributors[bot] <46447321+allcontributors[bot]@users.noreply.github.com>
+
+- Remove readthedocs.io ([#43](https://github.com/luuuis/pyomie/pull/43),
+  [`3c486f2`](https://github.com/luuuis/pyomie/commit/3c486f2e25b3f93a47dc25cba81621a8ab886e99))
+
+
 ## v1.2.1 (2026-11-11)
 
 ### Bug Fixes
