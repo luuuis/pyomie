@@ -24,7 +24,7 @@ Look through the GitHub issues for features. Anything tagged with "enhancement" 
 
 ### Write Documentation
 
-pyomie could always use more documentation, whether as part of the official pyomie docs, in docstrings, or even on the web in blog posts, articles, and such.
+pyomie could always use more documentation, whether in the README, in docstrings, or even on the web in blog posts, articles, and such.
 
 ### Submit Feedback
 
