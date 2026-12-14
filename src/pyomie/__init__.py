@@ -1,4 +1,4 @@
-__version__ = "1.2.2"
+__version__ = "1.2.3"
 
 import datetime as dt
 from logging import Logger, getLogger

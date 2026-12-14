@@ -1,6 +1,18 @@
 # CHANGELOG
 
 
+## [1.2.3](https://github.com/luuuis/pyomie/compare/v1.2.2...v1.2.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* use asyncio.run() in CLI so it works on Python 3.14 ([#46](https://github.com/luuuis/pyomie/issues/46)) ([1adb396](https://github.com/luuuis/pyomie/commit/1adb396b67b2c7d171a4df627e54af88cab01127))
+
+
+### Documentation
+
+* add mikeyerke as a contributor for code ([#45](https://github.com/luuuis/pyomie/issues/45)) ([4598770](https://github.com/luuuis/pyomie/commit/459877028fa5e4d7adf109d1aa44b6d53a1b9a2b))
+
 ## v1.2.2 (2026-12-13)
 
 ### Bug Fixes
