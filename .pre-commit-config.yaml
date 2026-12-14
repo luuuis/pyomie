@@ -1,6 +1,6 @@
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
-exclude: "CHANGELOG.md|.copier-answers.yml|.all-contributorsrc|^tests/fixture/.*\\.TXT$"
+exclude: "CHANGELOG.md|.all-contributorsrc|^tests/fixture/.*\\.TXT$"
 default_stages: [pre-commit]
 default_install_hook_types: [pre-commit, commit-msg]
 

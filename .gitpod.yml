@@ -1,5 +1,0 @@
-tasks:
-  - command: |
-      pip install uv
-      script/setup
-      uv run pre-commit install-hooks
