@@ -2,6 +2,7 @@
 # See https://pre-commit.com/hooks.html for more hooks
 exclude: "CHANGELOG.md|.copier-answers.yml|.all-contributorsrc|^tests/fixture/.*\\.TXT$"
 default_stages: [pre-commit]
+default_install_hook_types: [pre-commit, commit-msg]
 
 ci:
   autofix_commit_msg: "chore(pre-commit.ci): auto fixes"
