@@ -1,11 +1,12 @@
-[tool.poetry]
+[project]
 name = "pyomie"
 version = "1.2.2"
 description = "A client for OMIE - Spain and Portugal electricity market data"
-authors = ["Luis Miranda <soft.road8065@fastmail.com>"]
+authors = [{ name = "Luis Miranda", email = "soft.road8065@fastmail.com" }]
 license = "Apache-2.0"
+license-files = ["LICENSE"]
 readme = "README.md"
-repository = "https://github.com/luuuis/pyomie"
+requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -13,62 +14,37 @@ classifiers = [
     "Operating System :: OS Independent",
     "Topic :: Software Development :: Libraries",
 ]
-packages = [
-    { include = "pyomie", from = "src" },
+keywords = ["omie", "electricity", "spain", "portugal", "MIBEL"]
+dependencies = [
+    "aiohttp>=3.9.1",
+    "aiointercept>=0.1.7,<0.2",
+    "tzdata>=2023.0",
 ]
-keywords    = ["omie", "electricity", "spain", "portugal", "MIBEL"]
 
-[tool.poetry.urls]
+[project.optional-dependencies]
+# CLI extras: install with `pip install pyomie[cli]`
+cli = [
+    "rich>=13",
+    "typer>=0.13",
+    "click>=8.0",
+]
+
+[project.urls]
+Repository = "https://github.com/luuuis/pyomie"
 "Bug Tracker" = "https://github.com/luuuis/pyomie/issues"
-"Changelog" = "https://github.com/luuuis/pyomie/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/luuuis/pyomie/blob/main/CHANGELOG.md"
 
-[tool.poetry.scripts]
+[project.scripts]
 pyomie = "pyomie.cli:app"
 
-[tool.poetry.dependencies]
-python = "^3.11"
-aiohttp = ">=3.9.1"
-aiointercept = "^0.1.7"
-tzdata = ">=2023.0"
-# CLI extras: install with `pip install pyomie[cli]`
-rich = {version = ">=13", optional = true}
-typer = {extras = ["all"], version = ">=0.13", optional = true}
-click = {version = ">=8.0", optional = true}
-
-[tool.poetry.extras]
-cli = ["rich", "typer", "click"]
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.0"
-pytest-cov = "^6.0"
-deepdiff = "^6.7.1"
-pytest-asyncio = "^1.4.0"
-pre-commit = "^4.3.0"
-
-[tool.poetry.group.cli.dependencies]
-typer = {extras = ["all"], version = ">=0.13"}
-rich = ">=13"
-click = ">=8.0"
-
-[tool.semantic_release]
-version_toml = ["pyproject.toml:tool.poetry.version"]
-version_variables = [
-    "src/pyomie/__init__.py:__version__",
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-cov>=6.0,<7",
+    "deepdiff>=6.7.1,<7",
+    "pytest-asyncio>=1.4.0,<2",
+    "pre-commit>=4.3.0,<5",
 ]
-build_command = "pip install poetry && poetry build"
-
-[tool.semantic_release.changelog]
-exclude_commit_patterns = []
-
-[tool.semantic_release.changelog.environment]
-keep_trailing_newline = true
-
-[tool.semantic_release.branches.main]
-match = "main"
-
-[tool.semantic_release.branches.noop]
-match = "(?!main$)"
-prerelease = true
 
 [tool.pytest.ini_options]
 addopts = "-v -Wdefault --cov=pyomie --cov-report=term-missing:skip-covered"
@@ -145,5 +121,5 @@ allow_untyped_defs = true
 
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
