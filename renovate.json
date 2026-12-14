@@ -1,4 +1,3 @@
 {
-  "extends": ["github>browniebroke/renovate-configs:python"],
-  "lockFileMaintenance": { "enabled": true }
+  "extends": ["github>luuuis/renovate-config"]
 }
