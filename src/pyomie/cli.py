@@ -78,7 +78,7 @@ def _fetch_and_print(
                 )
 
     try:
-        asyncio.get_event_loop().run_until_complete(fetch_and_print())
+        asyncio.run(fetch_and_print())
     except Exception as e:
         if verbose:
             raise
