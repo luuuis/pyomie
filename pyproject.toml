@@ -41,7 +41,7 @@ pyomie = "pyomie.cli:app"
 dev = [
     "pytest>=9.2,<10",
     "pytest-cov>=6.0,<7",
-    "deepdiff>=6.7.1,<7",
+    "deepdiff>=9.3,<10",
     "pytest-asyncio>=1.4.0,<2",
     "pre-commit>=4.3.0,<5",
 ]
