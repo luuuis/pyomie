@@ -46,7 +46,7 @@ Ready to contribute? Here's how to set yourself up for local development.
    $ git clone git@github.com:your_name_here/pyomie.git
    ```
 
-3. Install the project dependencies with [Poetry](https://python-poetry.org) and set up the git hooks:
+3. Install the project dependencies with [uv](https://docs.astral.sh/uv/) and set up the git hooks:
 
    ```shell
    $ script/setup
@@ -63,13 +63,13 @@ Ready to contribute? Here's how to set yourself up for local development.
 5. When you're done making changes, check that your changes pass our tests:
 
    ```shell
-   $ poetry run pytest
+   $ uv run pytest
    ```
 
 6. Linting is done through [pre-commit](https://pre-commit.com). The hooks installed by `script/setup` run automatically each time you commit, and you can also run them all as a one-off:
 
    ```shell
-   $ poetry run pre-commit run -a
+   $ uv run pre-commit run -a
    ```
 
 7. Commit your changes and push your branch to GitHub:
