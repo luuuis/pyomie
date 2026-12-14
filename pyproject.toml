@@ -17,7 +17,7 @@ classifiers = [
 keywords = ["omie", "electricity", "spain", "portugal", "MIBEL"]
 dependencies = [
     "aiohttp>=3.9.1",
-    "aiointercept>=0.1.7,<0.2",
+    "aiointercept>=1,<1.1",
     "tzdata>=2023.0",
 ]
 
