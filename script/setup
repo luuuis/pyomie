@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Set up the development environment: install dependencies and git hooks.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uv sync --all-extras
+uv run pre-commit install

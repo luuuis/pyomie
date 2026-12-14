@@ -49,16 +49,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - uses: snok/install-poetry@v1.3.4
       - name: Install Dependencies
-        run: poetry install --without cli
+        run: uv sync --locked
         shell: bash
       - name: Test with Pytest
-        run: poetry run pytest tests/ --ignore=tests/cli --cov-report=xml
+        run: uv run pytest tests/ --ignore=tests/cli --cov-report=xml
         shell: bash
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3
@@ -82,76 +81,57 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - uses: snok/install-poetry@v1.3.4
       - name: Install Dependencies
-        run: poetry install
+        run: uv sync --locked --extra cli
         shell: bash
       - name: Test with Pytest
-        run: poetry run pytest tests/cli --cov-report=xml
+        run: uv run pytest tests/cli --cov-report=xml
         shell: bash
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
-  release:
+  release-please:
     needs:
       - test-library
       - test-cli
       - lint
-      - commitlint
-    if: |
-      always() &&
-      needs.test-library.result == 'success' &&
-      needs.test-cli.result == 'success' &&
-      needs.lint.result == 'success' &&
-      needs.commitlint.result != 'failure'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # Uses a PAT rather than GITHUB_TOKEN so that CI runs on the release PR.
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          token: ${{ secrets.MY_RELEASE_PLEASE_TOKEN }}
+
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     environment: release
-    concurrency: release
     permissions:
       id-token: write
       contents: write
-
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          # checkout persists its token as an auth header that overrides the token
-          # PSR puts in the remote URL, so pushes must use GH_PAT (a ruleset bypass
-          # actor) from here. Fork PRs get no secrets, so fall back to github.token.
-          token: ${{ secrets.GH_PAT || github.token }}
-
-      # PSR needs a named branch; PR checkouts are detached HEAD (both fork and non-fork)
-      - name: Attach HEAD to branch
-        if: github.event_name == 'pull_request'
-        run: git checkout -b "${{ github.head_ref }}"
-
-      # Do a dry run of PSR
-      - name: Test release
-        uses: python-semantic-release/python-semantic-release@v9
-        if: github.ref_name != 'main'
-        with:
-          root_options: --noop
-
-      # On main branch: actual PSR + upload to PyPI & GitHub
-      - name: Release
-        uses: python-semantic-release/python-semantic-release@v9
-        id: release
-        if: github.ref_name == 'main'
-        with:
-          github_token: ${{ secrets.GH_PAT }}
-
+          ref: ${{ needs.release-please.outputs.tag_name }}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+      - name: Build package
+        run: uv build
       - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-        if: steps.release.outputs.released == 'true'
-
-      - name: Publish package distributions to GitHub Releases
-        uses: python-semantic-release/upload-to-gh-release@main
-        if: steps.release.outputs.released == 'true'
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload package distributions to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ needs.release-please.outputs.tag_name }}" dist/*
