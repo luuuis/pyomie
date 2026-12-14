@@ -39,7 +39,7 @@ pyomie = "pyomie.cli:app"
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0,<9",
+    "pytest>=9.2,<10",
     "pytest-cov>=6.0,<7",
     "deepdiff>=6.7.1,<7",
     "pytest-asyncio>=1.4.0,<2",
