@@ -106,6 +106,6 @@ $ pytest tests
 
 ## Making a new release
 
-The deployment should be automated and can be triggered from the Semantic Release workflow in GitHub. The next version will be based on [the commit logs](https://python-semantic-release.readthedocs.io/en/latest/commit-log-parsing.html#commit-log-parsing). This is done by [python-semantic-release](https://python-semantic-release.readthedocs.io/en/latest/index.html) via a GitHub action.
+Releases are managed by [release-please](https://github.com/googleapis/release-please). On every push to `main` it opens or updates a release PR that bumps the version and updates the changelog, based on [the conventional commits](https://www.conventionalcommits.org) since the last release. Merging that PR tags the release, creates the GitHub release and publishes the package to PyPI.
 
 [gh-issues]: https://github.com/luuuis/pyomie/issues

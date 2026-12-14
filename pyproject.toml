@@ -46,31 +46,6 @@ dev = [
     "pre-commit>=4.3.0,<5",
 ]
 
-[tool.semantic_release]
-version_toml = ["pyproject.toml:project.version"]
-version_variables = [
-    "src/pyomie/__init__.py:__version__",
-]
-build_command = """
-    pip install uv
-    uv lock --upgrade-package pyomie
-    git add uv.lock
-    uv build
-"""
-
-[tool.semantic_release.changelog]
-exclude_commit_patterns = []
-
-[tool.semantic_release.changelog.environment]
-keep_trailing_newline = true
-
-[tool.semantic_release.branches.main]
-match = "main"
-
-[tool.semantic_release.branches.noop]
-match = "(?!main$)"
-prerelease = true
-
 [tool.pytest.ini_options]
 addopts = "-v -Wdefault --cov=pyomie --cov-report=term-missing:skip-covered"
 pythonpath = ["src"]
