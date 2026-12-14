@@ -1,5 +1,4 @@
 import datetime as dt
-import json
 import re
 
 from typer.testing import CliRunner
