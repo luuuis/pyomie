@@ -1074,7 +1074,6 @@ version = "1.2.3"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
-    { name = "aiointercept" },
     { name = "tzdata" },
 ]
 
@@ -1087,6 +1086,7 @@ cli = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "aiointercept" },
     { name = "deepdiff" },
     { name = "pre-commit" },
     { name = "pytest" },
@@ -1097,7 +1097,6 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.9.1" },
-    { name = "aiointercept", specifier = ">=1,<1.1" },
     { name = "click", marker = "extra == 'cli'", specifier = ">=8.0" },
     { name = "rich", marker = "extra == 'cli'", specifier = ">=13" },
     { name = "typer", marker = "extra == 'cli'", specifier = ">=0.13" },
@@ -1107,6 +1106,7 @@ provides-extras = ["cli"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "aiointercept", specifier = ">=1,<1.1" },
     { name = "deepdiff", specifier = ">=9.3,<10" },
     { name = "pre-commit", specifier = ">=4.3.0,<5" },
     { name = "pytest", specifier = ">=9.2,<10" },
