@@ -1,7 +1,7 @@
 import datetime as dt
 from zoneinfo import ZoneInfo
 
-from pyomie.model import OMIEDayQuarters
+from .model import OMIEDayQuarters
 
 _CET = ZoneInfo("CET")
 _UTC = ZoneInfo("Etc/UTC")
