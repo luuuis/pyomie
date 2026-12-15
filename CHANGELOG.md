@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## [1.2.4](https://github.com/luuuis/pyomie/compare/v1.2.3...v1.2.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** move aiointercept to the dev dependency group ([#60](https://github.com/luuuis/pyomie/issues/60)) ([0952b4e](https://github.com/luuuis/pyomie/commit/0952b4e6c51378ead1c2917bfb1315215eb716fa))
+* use relative import in util so the package can be vendored ([#63](https://github.com/luuuis/pyomie/issues/63)) ([8abf081](https://github.com/luuuis/pyomie/commit/8abf081e26666f9605d54c44d2c2b49a992a7fd8))
+
 ## [1.2.3](https://github.com/luuuis/pyomie/compare/v1.2.2...v1.2.3) (2026-12-14)
 
 
