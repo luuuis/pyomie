@@ -36,15 +36,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Linux: every version from requires-python up to the newest stable.
+        # Keep in sync with requires-python and classifiers in pyproject.toml.
         python-version:
+          - "3.11"
           - "3.12"
+          - "3.13"
           - "3.14"
+          - "3.15"
         os:
           - ubuntu-latest
+        # Other OSes: newest stable only.
         include:
-          - python-version: "3.14"
+          - python-version: "3.15"
             os: windows-latest
-          - python-version: "3.14"
+          - python-version: "3.15"
             os: macOS-latest
     runs-on: ${{ matrix.os }}
     steps:
@@ -68,15 +74,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Linux: every version from requires-python up to the newest stable.
+        # Keep in sync with requires-python and classifiers in pyproject.toml.
         python-version:
+          - "3.11"
           - "3.12"
+          - "3.13"
           - "3.14"
+          - "3.15"
         os:
           - ubuntu-latest
+        # Other OSes: newest stable only.
         include:
-          - python-version: "3.14"
+          - python-version: "3.15"
             os: windows-latest
-          - python-version: "3.14"
+          - python-version: "3.15"
             os: macOS-latest
     runs-on: ${{ matrix.os }}
     steps:
