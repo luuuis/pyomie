@@ -61,12 +61,8 @@ jobs:
         run: uv sync --locked
         shell: bash
       - name: Test with Pytest
-        run: uv run pytest tests/ --ignore=tests/cli --cov-report=xml
+        run: uv run pytest tests/ --ignore=tests/cli
         shell: bash
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
 
   test-cli:
     strategy:
@@ -97,12 +93,8 @@ jobs:
         run: uv sync --locked --extra cli
         shell: bash
       - name: Test with Pytest
-        run: uv run pytest tests/cli --cov-report=xml
+        run: uv run pytest tests/cli
         shell: bash
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
 
   release-please:
     needs:
