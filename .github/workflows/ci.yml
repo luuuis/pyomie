@@ -36,16 +36,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Linux: every version from requires-python up to the newest stable.
+        # Keep in sync with requires-python and classifiers in pyproject.toml.
         python-version:
+          - "3.11"
           - "3.12"
+          - "3.13"
           - "3.14"
+          - "3.15"
         os:
           - ubuntu-latest
+        # Windows: newest stable only (macOS runners dropped as unreliable).
         include:
-          - python-version: "3.14"
+          - python-version: "3.15"
             os: windows-latest
-          - python-version: "3.14"
-            os: macOS-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -64,16 +68,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Linux: every version from requires-python up to the newest stable.
+        # Keep in sync with requires-python and classifiers in pyproject.toml.
         python-version:
+          - "3.11"
           - "3.12"
+          - "3.13"
           - "3.14"
+          - "3.15"
         os:
           - ubuntu-latest
+        # Windows: newest stable only (macOS runners dropped as unreliable).
         include:
-          - python-version: "3.14"
+          - python-version: "3.15"
             os: windows-latest
-          - python-version: "3.14"
-            os: macOS-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -100,7 +108,7 @@ jobs:
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       # Uses a PAT rather than GITHUB_TOKEN so that CI runs on the release PR.
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
         id: release
         with:
           token: ${{ secrets.MY_RELEASE_PLEASE_TOKEN }}
